@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""面板曝光数据上报 - 99999 简版"""
+"""面板曝光数据上报 - 99999 单行格式（与老版本一致）"""
 import json
 import urllib.request
 import urllib.parse
@@ -34,34 +34,25 @@ def load_desk():
 def build_report(desk):
     accounts = desk.get("accounts", [])
     totals = desk.get("totals", {})
+    today_day = totals.get("day", "")
     
     today_imp = 0
     total_imp = 0
-    online = 0
     for a in accounts:
         if a.get("vacant"):
             continue
-        online += 1
         stats = a.get("stats") or {}
         imp = stats.get("impressions", 0) or 0
         total_imp += imp
         day = stats.get("day", "")
         day_base = stats.get("dayBase", 0) or 0
-        if day == totals.get("day"):
+        if day == today_day:
             today_imp += max(0, imp - day_base)
         else:
             today_imp += imp
     
-    if totals.get("impressions"):
-        total_imp = totals.get("impressions", total_imp)
-    
-    now = datetime.now().strftime("%Y-%m-%d %H:%M")
-    lines = [
-        f"99999：今日 {today_imp:,} / 总 {total_imp:,}",
-        f"时间：{now} (MYT)",
-        f"在线：{online}",
-    ]
-    return "\n".join(lines)
+    # 单行格式，与老版本一致
+    return f"99999：今日 {today_imp:,} / 总 {total_imp:,}"
 
 def send_message(chat_id, text):
     api_call("sendMessage", {"chat_id": chat_id, "text": text})
@@ -75,7 +66,7 @@ def main():
         desk = load_desk()
         report = build_report(desk)
         send_message(chat_id, report)
-        print(f"Sent to {chat_id}")
+        print(f"Sent: {report}")
     except Exception as e:
         print(f"Error: {e}")
 
