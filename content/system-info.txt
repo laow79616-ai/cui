@@ -1,8 +1,8 @@
 === System Info ===
-Mon Dec  7 03:20:01 CST 2026
+Mon Dec  7 03:30:01 CST 2026
 Linux laowang-mdds-01.evoxt.com 7.0.0-14-generic #14-Ubuntu SMP PREEMPT_DYNAMIC Mon Apr 13 11:09:53 UTC 2026 x86_64 GNU/Linux
 Filesystem      Size  Used Avail Use% Mounted on
-tmpfs           782M  680K  781M   1% /run
+tmpfs           782M  676K  781M   1% /run
 /dev/vda2        30G  6.6G   22G  24% /
 tmpfs           2.0G     0  2.0G   0% /dev/shm
 none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
@@ -11,7 +11,7 @@ none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
 none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
 tmpfs           391M  8.0K  391M   1% /run/user/0
                total        used        free      shared  buff/cache   available
-Mem:           3.8Gi       744Mi       1.9Gi       2.2Mi       1.5Gi       3.1Gi
+Mem:           3.8Gi       726Mi       1.9Gi       2.2Mi       1.5Gi       3.1Gi
 Swap:             0B          0B          0B
 
 === Running services ===
@@ -45,12 +45,12 @@ tcp   LISTEN 0      5          127.0.0.1:3101      0.0.0.0:*    users:(("python3
 tcp   LISTEN 0      511        127.0.0.1:3100      0.0.0.0:*    users:(("node",pid=2517625,fd=21))                                                                                                              
 tcp   LISTEN 0      5          127.0.0.1:8088      0.0.0.0:*    users:(("python3",pid=1994856,fd=3))                                                                                                            
 tcp   LISTEN 0      5            0.0.0.0:8089      0.0.0.0:*    users:(("python3",pid=2136297,fd=3))                                                                                                            
-tcp   LISTEN 0      511          0.0.0.0:8443      0.0.0.0:*    users:(("nginx",pid=2723109,fd=14),("nginx",pid=2723108,fd=14),("nginx",pid=2723107,fd=14),("nginx",pid=2723106,fd=14),("nginx",pid=1247,fd=14))
+tcp   LISTEN 0      511          0.0.0.0:8443      0.0.0.0:*    users:(("nginx",pid=2787657,fd=14),("nginx",pid=2787656,fd=14),("nginx",pid=2787655,fd=14),("nginx",pid=2787654,fd=14),("nginx",pid=1247,fd=14))
 tcp   LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1246,fd=3),("systemd",pid=1,fd=198))                                                                                         
-tcp   LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=2723109,fd=10),("nginx",pid=2723108,fd=10),("nginx",pid=2723107,fd=10),("nginx",pid=2723106,fd=10),("nginx",pid=1247,fd=10))
-tcp   LISTEN 0      511          0.0.0.0:443       0.0.0.0:*    users:(("nginx",pid=2723109,fd=19),("nginx",pid=2723108,fd=19),("nginx",pid=2723107,fd=19),("nginx",pid=2723106,fd=19),("nginx",pid=1247,fd=19))
+tcp   LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=2787657,fd=10),("nginx",pid=2787656,fd=10),("nginx",pid=2787655,fd=10),("nginx",pid=2787654,fd=10),("nginx",pid=1247,fd=10))
+tcp   LISTEN 0      511          0.0.0.0:443       0.0.0.0:*    users:(("nginx",pid=2787657,fd=19),("nginx",pid=2787656,fd=19),("nginx",pid=2787655,fd=19),("nginx",pid=2787654,fd=19),("nginx",pid=1247,fd=19))
 tcp   LISTEN 0      128          0.0.0.0:5001      0.0.0.0:*    users:(("python",pid=2632458,fd=4))                                                                                                             
-tcp   LISTEN 0      511             [::]:8443         [::]:*    users:(("nginx",pid=2723109,fd=15),("nginx",pid=2723108,fd=15),("nginx",pid=2723107,fd=15),("nginx",pid=2723106,fd=15),("nginx",pid=1247,fd=15))
+tcp   LISTEN 0      511             [::]:8443         [::]:*    users:(("nginx",pid=2787657,fd=15),("nginx",pid=2787656,fd=15),("nginx",pid=2787655,fd=15),("nginx",pid=2787654,fd=15),("nginx",pid=1247,fd=15))
 tcp   LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1246,fd=4),("systemd",pid=1,fd=199))                                                                                         
-tcp   LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=2723109,fd=11),("nginx",pid=2723108,fd=11),("nginx",pid=2723107,fd=11),("nginx",pid=2723106,fd=11),("nginx",pid=1247,fd=11))
-tcp   LISTEN 0      511             [::]:443          [::]:*    users:(("nginx",pid=2723109,fd=20),("nginx",pid=2723108,fd=20),("nginx",pid=2723107,fd=20),("nginx",pid=2723106,fd=20),("nginx",pid=1247,fd=20))
+tcp   LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=2787657,fd=11),("nginx",pid=2787656,fd=11),("nginx",pid=2787655,fd=11),("nginx",pid=2787654,fd=11),("nginx",pid=1247,fd=11))
+tcp   LISTEN 0      511             [::]:443          [::]:*    users:(("nginx",pid=2787657,fd=20),("nginx",pid=2787656,fd=20),("nginx",pid=2787655,fd=20),("nginx",pid=2787654,fd=20),("nginx",pid=1247,fd=20))
