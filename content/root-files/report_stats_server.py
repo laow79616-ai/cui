@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local report-stats endpoint for central aggregator"""
-import json
+import json, datetime  # gb210-rollover-fix
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
 DESK_FILE = "/var/lib/tuitegl/desk.json"
@@ -10,7 +10,7 @@ def get_stats():
         desk = json.load(f)
     accounts = desk.get("accounts", [])
     totals = desk.get("totals", {})
-    today_day = totals.get("day", "")
+    today_day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
     
     windows = {1: {"accounts": 0, "online": 0}, 2: {"accounts": 0, "online": 0}, 3: {"accounts": 0, "online": 0}}
     total_accounts = 0
@@ -36,11 +36,9 @@ def get_stats():
         total_imp += imp
         total_posts += posts
         day = stats.get("day", "")
-        day_base = stats.get("dayBase", 0) or 0
-        if day == today_day:
-            today_imp += max(0, imp - day_base)
-        else:
-            today_imp += imp
+        raw_base = stats.get("dayBase")
+        if day == today_day and isinstance(imp, (int, float)) and isinstance(raw_base, (int, float)):
+            today_imp += max(0, imp - raw_base)
         # today posts: if day matches and posts > 0, rough estimate
         if day == today_day and posts > 0:
             today_posts += posts  # simplified
