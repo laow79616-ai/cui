@@ -12,7 +12,7 @@ def get_stats():
     totals = desk.get("totals", {})
     today_day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
     
-    windows = {1: {"accounts": 0, "online": 0}, 2: {"accounts": 0, "online": 0}, 3: {"accounts": 0, "online": 0}}
+    windows = {1: {"accounts": 0, "online": 0}}
     total_accounts = 0
     online = 0
     today_imp = 0
@@ -25,7 +25,7 @@ def get_stats():
             continue
         total_accounts += 1
         g = a.get("group", 0)
-        win = 1 if g < 20 else (2 if g < 40 else 3)
+        win = 1
         windows[win]["accounts"] += 1
         if a.get("status") == "online" or a.get("sessionAt"):
             online += 1
@@ -45,7 +45,7 @@ def get_stats():
     
     return {
         "name": "99999",
-        "windows": 3,
+        "windows": 1,
         "accounts": total_accounts,
         "online": online,
         "today_posts": today_posts,
